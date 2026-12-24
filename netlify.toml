@@ -1,0 +1,16 @@
+# Netlify deployment for One More Bite — a fully client-side Vite SPA.
+#
+# Build:   npm run build (typecheck + Vite production build -> dist/)
+# Publish: dist/
+#
+# Netlify reads the SPA rewrite from public/_redirects and the security and
+# caching headers from public/_headers (Vite copies both into dist/), so those
+# rules are intentionally not duplicated here.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 requires Node 20.19+ or 22.12+; pin the build image to Node 22 LTS.
+  NODE_VERSION = "22.12.0"
