@@ -8,6 +8,8 @@ One More Bite is a fictional seasonal kitchen in Portland, Oregon. The site is a
 
 Everything is real except the money, the kitchen, and the database. All state lives in `sessionStorage`, so every visitor gets a rich seeded restaurant to explore and a clean slate when they close the tab.
 
+**Live preview:** [https://majdonemorebite.netlify.app/](https://majdonemorebite.netlify.app/)
+
 | | |
 |---|---|
 | **Stack** | React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · Zustand · Zod · React Hook Form |
@@ -47,6 +49,10 @@ Everything is real except the money, the kitchen, and the database. All state li
 ---
 
 ## Try it
+
+Visit the live site at **[majdonemorebite.netlify.app](https://majdonemorebite.netlify.app/)** — no install needed and nothing leaves your browser.
+
+Or run it locally:
 
 ```bash
 npm install
@@ -282,7 +288,7 @@ npx netlify-cli deploy --build --prod
 
 Run `npm run build`, then drag the `dist/` folder onto [app.netlify.com/drop](https://app.netlify.com/drop). Vite copies `_headers` and `_redirects` into `dist/`, so they travel with the upload.
 
-After the first deploy, check that a deep link such as `/admin/menu` loads, then replace `https://one-more-bite.example` with your Netlify origin (or custom domain) in [`public/sitemap.xml`](public/sitemap.xml), [`public/robots.txt`](public/robots.txt) (re-add the `Sitemap:` line), and the static fallbacks in [`index.html`](index.html) (JSON-LD `url`/`menu`, `og:url`, `og:image`, `twitter:image`), and redeploy. At runtime, canonical/OG URLs and images are derived from `window.location.origin`, so JS-capable crawlers see the real origin immediately.
+This project is deployed at **https://majdonemorebite.netlify.app/**, and its static metadata is already set to that origin in [`public/sitemap.xml`](public/sitemap.xml), [`public/robots.txt`](public/robots.txt) (`Sitemap:` line), and [`index.html`](index.html) (JSON-LD `url`/`menu`, `og:url`, `og:image`, `twitter:image`). If you attach a custom domain later, replace those URLs and redeploy. At runtime, canonical/OG URLs and images are derived from `window.location.origin`, so JS-capable crawlers always see the real origin immediately.
 
 Security headers shipped in both host configs:
 

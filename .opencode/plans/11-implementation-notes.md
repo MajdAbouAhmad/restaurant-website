@@ -46,6 +46,6 @@ A read-only review audit found three blockers and several smaller issues; all we
 ## Known follow-ups
 
 - Prerender the four public routes for crawlers that do not execute JavaScript.
-- Netlify config is ready (`netlify.toml`, plus `public/_redirects` and `public/_headers`); after the first deploy, replace `https://one-more-bite.example` in `public/sitemap.xml` and the static fallbacks in `index.html`, and re-add the `Sitemap:` line to `public/robots.txt`.
+- Live on Netlify at https://majdonemorebite.netlify.app/ (`netlify.toml`, plus `public/_redirects` and `public/_headers`); `public/sitemap.xml`, `public/robots.txt`, and the static fallbacks in `index.html` point at that origin. Update them if a custom domain is attached.
 - Replace demo photography before any commercial use.
 - A real backend (auth, Postgres, Stripe, object storage, delivery provider) per the roadmap in the README.

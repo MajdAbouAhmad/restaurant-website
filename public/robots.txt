@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /account
 Disallow: /order
 
-# After deploying, add: Sitemap: https://your-domain.example/sitemap.xml
+Sitemap: https://majdonemorebite.netlify.app/sitemap.xml
