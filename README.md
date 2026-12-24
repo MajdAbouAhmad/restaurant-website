@@ -2,7 +2,7 @@
 
 **A portfolio-grade restaurant site with a real ordering flow and an owner CMS — built entirely on the client, with session-only data.**
 
-![One More Bite home page — video hero with the "Just one more bite." headline and ordering CTAs](docs/screenshots/home-hero.webp)
+[![One More Bite home page - video hero with the "Just one more bite." headline and ordering CTAs](docs/screenshots/home-hero.webp)](https://majdonemorebite.netlify.app/)
 
 One More Bite is a fictional seasonal kitchen in Portland, Oregon. The site is a full product slice: a video-led marketing site, a browsable menu with prices and dietary filters, delivery and pickup checkout, customer accounts with order history, and an owner back office that edits the menu, orders, and site copy live.
 
