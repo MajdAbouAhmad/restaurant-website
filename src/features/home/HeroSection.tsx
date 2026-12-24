@@ -154,7 +154,7 @@ export function HeroSection({ covered = false }: HeroSectionProps) {
       )}
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,13,8,.68)_0%,rgba(5,13,8,.12)_38%,rgba(5,13,8,.82)_100%)]" />
 
-      <div className="relative z-10 mx-auto flex h-full max-w-[1500px] flex-col justify-end px-5 pb-20 pt-28 md:px-10 md:pb-16">
+      <div className="relative z-10 mx-auto flex h-full max-w-[1500px] flex-col justify-end px-5 pb-24 pt-28 md:px-10 md:pb-28">
         <div className="grid w-full items-end gap-8 md:grid-cols-[1fr_auto]">
           <div>
             <p className="eyebrow mb-5 text-lime">{site.hero.eyebrow}</p>
