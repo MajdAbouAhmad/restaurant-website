@@ -21,7 +21,7 @@ Everything is real except the money, the kitchen, and the database. All state li
 
 ### For visitors
 
-- **Video hero with a scroll-driven hand-off.** The hero is pinned for one extra viewport, then the cream "Bite of the Day" section slides over it. The header flips from transparent-on-video to solid cream the moment the page scrolls, so the nav never fights the headline.
+- **Video hero with a scroll-driven hand-off.** The muted hero clip stays pinned while the rest of the page scrolls over it — the cream "Bite of the Day" section rolls up first with rounded corners. A pause/play button controls the clip, which pauses automatically once fully covered. The header flips from transparent-on-video to solid cream the moment the page scrolls, so the nav never fights the headline.
 - **Bite of the Day** — a daily featured dish with price, dietary tags, and a one-tap add to order. The owner can override it per date from the CMS.
 - **Three clear paths** below the hero: browse the menu, start an order, or find a location.
 - Full marketing page: story, popular dishes, delivery steps, awards, gallery, a locations preview, and a newsletter sign-up.
@@ -191,13 +191,13 @@ Coverage focuses on logic that is easy to get subtly wrong:
 - Skip link, one `h1` per page, landmarks, and visible focus rings on both light and dark surfaces.
 - Native `<dialog>` for every overlay, so Escape and focus trapping come from the platform.
 - All icon-only buttons have labels; live regions announce toasts and cart changes.
-- Reduced-motion support disables the scroll animation and transitions.
+- Reduced-motion support disables the hero's scroll-driven zoom and page transitions; the muted clip has a visible pause/play button and pauses while hidden behind the page.
 - Lighthouse accessibility is 100 on the audited pages; no serious axe violations.
 
 ### Performance
 
 - Route-level code splitting: 204 kB gzip for the initial route including CSS.
-- Hero video is 1.3 MB, `preload="metadata"`, muted and non-blocking, with a 70 kB poster and a still-image fallback if playback fails.
+- Hero video is 1.3 MB, muted, loops while visible, pauses when covered, and has a 70 kB poster plus a still-image fallback if playback fails.
 - All images are local WebP at fixed dimensions with `loading="lazy"` below the fold.
 - Fonts are self-hosted via `@fontsource` with `font-display: swap`.
 - Zero third-party requests at runtime.

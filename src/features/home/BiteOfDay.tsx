@@ -35,7 +35,7 @@ export function BiteOfDay({ onDetails, onAdd }: BiteOfDayProps) {
   return (
     <section
       id="bite"
-      className="relative z-10 -mt-12 rounded-t-[2.5rem] bg-cream px-5 pb-16 pt-14 md:-mt-24 md:rounded-t-[4rem] md:px-10 md:pt-24"
+      className="relative z-10 rounded-t-[2.5rem] bg-cream px-5 pb-16 pt-14 shadow-[0_-24px_60px_rgba(5,13,8,.22)] md:rounded-t-[4rem] md:px-10 md:pt-24"
     >
       <div className="mx-auto max-w-[1400px]">
         {site.announcement.enabled && site.announcement.text ? (

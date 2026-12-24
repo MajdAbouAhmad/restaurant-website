@@ -15,6 +15,8 @@ What shipped, where it differs from the plan, and why.
 | Backdrop-click dismissal | Pointer-only shortcut | The close button and native Escape provide keyboard access; suppressed inline with a comment. |
 | Order auto-advance | 30 s ticker that stops once an owner/customer sets a status | Keeps the demo alive without fighting manual status changes. |
 | Source video committed | Source clip not committed; `scripts/compress-video.mjs <file>` takes a path | Keeps the repo lean (~40 MB of template media removed). |
+| Hero pinned by a taller section + negative-margin overlay | Hero is `sticky top-0` behind the whole home page; all later sections sit in a `relative z-10` wrapper and scroll over it | The sticky child only stays pinned for the section's extra height, so the overlay ended almost immediately. Pinning inside `<main>` keeps the video truly static while every section passes over it. |
+| No hero autoplay under reduced motion | Muted clip autoplays with a visible pause/play button; reduced motion still disables the scroll zoom | The clip looked broken for visitors with reduced motion enabled. A user-accessible pause control covers the motion concern, and playback pauses while the hero is covered. |
 
 ## Quality gates (last run)
 
@@ -37,7 +39,7 @@ A read-only review audit found three blockers and several smaller issues; all we
 - **Photo lifecycle.** Replacing or removing a saved photo no longer deletes it immediately; deletion waits until the dish is saved, so cancelling keeps the original. Unsaved uploads are cleaned up on save/discard/unmount, orphaned uploads from an abandoned edit are pruned at boot, and replacing a photo at the 6-upload cap is now possible.
 - **Stale cart lines.** Lines for dishes that no longer exist are pruned at boot, on a catalog change, and on the 30 s tick; the cart badge counts only real lines.
 - **Checkout availability.** Fulfillment modes with no enabled location are hidden, and delivery no longer falls back to a pickup-only location. Submit-time ZIP/slot errors move focus to the field.
-- **Accessibility.** A shared `useRouteFocus` hook focuses each layout's `<main>` after client-side navigation (public and admin, including layout crossings); the newsletter and dark coverage inputs have visible focus; the mobile nav trigger declares a dialog popup; stacked dialogs share a reference-counted scroll lock; reduced motion disables the hero's scroll-driven animation.
+- **Accessibility.** A shared `useRouteFocus` hook focuses each layout's `<main>` after client-side navigation (public and admin, including layout crossings); the newsletter and dark coverage inputs have visible focus; the mobile nav trigger declares a dialog popup; stacked dialogs share a reference-counted scroll lock; reduced motion disables the hero's scroll-driven animation; the hero video has a pause/play control, goes inert once covered, and pauses while hidden.
 - **Metadata.** `og:image` / `twitter:image` are absolute at runtime; JSON-LD includes `url`, `menu`, and `sameAs`; an `apple-touch-icon.png` exists.
 - **Seed images.** Seed keys now include the folder (`food/vegetables` vs `space/...`), and `SEED_VERSION` was bumped to 2 so existing sessions reseed cleanly.
 
