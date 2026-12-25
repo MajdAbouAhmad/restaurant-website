@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router';
-import { ArrowRight, LayoutDashboard, ShoppingBag, UserRound } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, LayoutDashboard, ShoppingBag, UserRound } from 'lucide-react';
+import { LINKEDIN_URL } from '@/data/links';
 import { Dialog } from '@/components/ui/Dialog';
 import { useCurrentUser } from '@/store/selectors';
 import { useUIStore } from '@/store/ui';
@@ -39,6 +40,16 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
             <ArrowRight aria-hidden="true" className="size-5" />
           </button>
         ))}
+        <a
+          href={LINKEDIN_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onClose}
+          className="flex items-center justify-between py-4 text-left font-display text-3xl tracking-tight transition hover:text-olive"
+        >
+          My LinkedIn
+          <ArrowUpRight aria-hidden="true" className="size-5" />
+        </a>
       </nav>
 
       <div className="mt-8 grid gap-3">

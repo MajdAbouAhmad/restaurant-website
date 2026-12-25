@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router';
 import { Menu as MenuIcon, ShoppingBag, UserRound } from 'lucide-react';
+import { LINKEDIN_URL } from '@/data/links';
 import { cn } from '@/lib/cn';
 import { useCartCount, useCurrentUser } from '@/store/selectors';
 import { useUIStore } from '@/store/ui';
@@ -52,16 +53,25 @@ export function SiteHeader() {
         <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-5 py-4 md:px-10 md:py-5">
           <BrandMark light={transparent} />
 
-          <nav aria-label="Primary" className="hidden items-center gap-9 md:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
-                className="nav-link text-[11px] font-bold uppercase tracking-[.2em] transition hover:opacity-70"
+                className="nav-link whitespace-nowrap text-[11px] font-bold uppercase tracking-[.2em] transition hover:opacity-70"
               >
                 {item.label}
               </NavLink>
             ))}
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-link whitespace-nowrap text-[11px] font-bold uppercase tracking-[.2em] transition hover:opacity-70"
+            >
+              My LinkedIn
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </nav>
 
           <div className="flex items-center gap-2 md:gap-3">
@@ -115,7 +125,7 @@ export function SiteHeader() {
               type="button"
               onClick={() => setNavOpen(true)}
               className={cn(
-                'grid size-11 place-items-center rounded-full border transition md:hidden',
+                'grid size-11 place-items-center rounded-full border transition lg:hidden',
                 transparent
                   ? 'border-white/40 text-white'
                   : 'border-ink/15 text-ink hover:bg-ink hover:text-cream',
